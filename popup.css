@@ -1,0 +1,67 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("fonts/zilla-slab-medium-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font: 14px/1.45 "DM Sans", system-ui, sans-serif;
+  color: #2c3024;
+  background: #faf8f2;
+}
+
+body {
+  box-sizing: border-box;
+  width: 332px;
+  margin: 0;
+  border: 1px solid #ddd7c9;
+}
+
+header { padding: 15px 12px 0; text-align: center; }
+h1 { margin: 0; font: 500 36px/1 "Zilla Slab", Georgia, serif; letter-spacing: -0.025em; }
+header p { margin: 4px 0 0; color: #626553; font-size: 13px; }
+header img { display: block; width: 100%; height: auto; }
+main { padding: 4px 16px 16px; }
+label { font-weight: 600; }
+#hint { margin: 2px 0 8px; color: #5e6053; font-size: 12px; }
+
+textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #aaa18c;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+textarea::placeholder { color: #716b5e; }
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+button {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #435139;
+  border-radius: 5px;
+  background: #435139;
+  color: #fffdf8;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:enabled { cursor: pointer; }
+button:enabled:hover { background: #34432d; }
+button:disabled { opacity: 0.55; }
+:focus-visible { outline: 2px solid #60734d; outline-offset: 2px; }
+#status { color: #535a4a; font-size: 12px; }
