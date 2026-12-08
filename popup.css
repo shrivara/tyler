@@ -1,6 +1,6 @@
-header { padding: 15px 12px 0; text-align: center; }
-header p { margin: 4px 0 0; font-size: 13px; }
-main { padding: 4px var(--pg-gutter) var(--pg-gutter); }
+.pg-hero { --pg-title-size: 46px; }
+.pg-hero .pg-art { margin-top: 4px; }
+main { padding: 14px var(--pg-gutter) var(--pg-gutter); }
 textarea { resize: vertical; }
-.actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-#status { font-size: 12px; }
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+#status { font-size: 13px; }

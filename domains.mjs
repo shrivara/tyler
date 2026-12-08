@@ -23,6 +23,13 @@ export function parseDomains(input) {
 
 export const ruleId = 1;
 
+export function matchesBlockedDomain(url, domains) {
+  const { protocol, hostname } = new URL(url);
+  if (protocol !== "http:" && protocol !== "https:") return false;
+  const host = hostname.replace(/\.$/, "");
+  return domains.some((domain) => host === domain || host.endsWith(`.${domain}`));
+}
+
 export function buildRules(domains) {
   return {
     removeRuleIds: [ruleId],

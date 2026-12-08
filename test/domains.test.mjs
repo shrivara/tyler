@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildRules, parseDomains } from "../domains.mjs";
+import { buildRules, matchesBlockedDomain, parseDomains } from "../domains.mjs";
 
 test("normalizes URLs and domains, skips blank lines, and removes duplicates", () => {
   assert.deepEqual(parseDomains("  YouTube.COM\r\n\nhttps://reddit.com/r/all\nyoutube.com.\nhttps://bücher.example"), [
@@ -14,7 +14,18 @@ test("rejects invalid input with a line number", () => {
   }
 });
 
-test("blocks top-level navigation only, and clearing the list removes the rule", () => {
+test("matches top-level web URLs by hostname, regardless of path or query", () => {
+  const domains = ["youtube.com"];
+  for (const url of ["https://www.youtube.com/watch?v=YlW_-hdw7hs", "https://youtube.com", "https://WWW.YouTube.com.:8080/"]) {
+    assert.equal(matchesBlockedDomain(url, domains), true, url);
+  }
+  for (const url of ["https://notyoutube.com", "https://youtube.com.example", "https://example.com/youtube.com", "ftp://youtube.com"]) {
+    assert.equal(matchesBlockedDomain(url, domains), false, url);
+  }
+  assert.equal(matchesBlockedDomain("https://youtube.com", []), false);
+});
+
+test("blocks top-level network requests only, and clearing the list removes the rule", () => {
   assert.deepEqual(buildRules(["youtube.com"]), {
     removeRuleIds: [1],
     addRules: [{
