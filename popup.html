@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="pg-theme">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tyler</title>
+    <link rel="stylesheet" href="theme/paper-garden.css">
     <link rel="stylesheet" href="popup.css">
     <script type="module" src="popup.mjs"></script>
   </head>
-  <body>
+  <body class="pg-popup">
     <header>
       <div>
-        <h1>Tyler</h1>
-        <p>A quieter web.</p>
+        <h1 class="pg-title">Tyler</h1>
+        <p class="pg-muted">A quieter web.</p>
       </div>
-      <img src="icons/quiet-garden.svg" width="308" height="100" alt="">
+      <img class="pg-art" src="icons/quiet-garden.svg" width="308" height="100" alt="">
     </header>
     <main>
       <form>
-        <label for="domains">Blocked websites</label>
-        <p id="hint">One domain per line. Subdomains are included.</p>
-        <textarea id="domains" rows="6" aria-describedby="hint" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="youtube.com&#10;reddit.com" disabled></textarea>
+        <label class="pg-label" for="domains">Blocked websites</label>
+        <p class="pg-hint" id="hint">One domain per line. Subdomains are included.</p>
+        <textarea class="pg-field" id="domains" rows="6" aria-describedby="hint" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="youtube.com&#10;reddit.com" disabled></textarea>
         <div class="actions">
-          <button type="submit" disabled>Save list</button>
-          <span id="status" role="status"></span>
+          <button class="pg-button" type="submit" disabled>Save list</button>
+          <span class="pg-muted" id="status" role="status"></span>
         </div>
       </form>
     </main>

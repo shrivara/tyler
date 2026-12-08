@@ -12,4 +12,4 @@ The list stays in your browser profile. Tyler uses Chromium’s built-in blockin
 
 Run `node --test` from this directory to test list parsing and rule creation.
 
-The popup’s warm palette and illustrated details take inspiration from [Town](https://www.town.com/). Scout, the scarf-wearing snail beside the quiet-hours sign, is an original mascot. [Zilla Slab](fonts/Zilla-Slab-OFL.txt) and [DM Sans](fonts/DM-Sans-OFL.txt) are bundled under the SIL Open Font License.
+The popup uses the bundled [Paper Garden theme](theme/VERSION), inspired by [Town](https://www.town.com/). Scout, the scarf-wearing snail beside the quiet-hours sign, is an original mascot. [Zilla Slab](theme/fonts/Zilla-Slab-OFL.txt) and [DM Sans](theme/fonts/DM-Sans-OFL.txt) are bundled under the SIL Open Font License.
